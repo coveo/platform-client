@@ -260,6 +260,26 @@ describe('ResourceSnapshots', () => {
                 {resourcesToExport: {EXTENSION: ['🤖'], FIELD: ['*']}},
             );
         });
+
+        it('should pass each excluded children resource type in the query string', async () => {
+            const exportConfigurationModel: ResourceSnapshotExportConfigurationModel = {
+                resourcesToExport: {STOREFRONT_ASSOCIATION: ['🤖']},
+            };
+
+            await resourceSnapshots.createFromOrganization(exportConfigurationModel, {
+                includeChildrenResources: true,
+                excludedChildrenResourceTypes: [
+                    ResourceSnapshotType.listingPage,
+                    ResourceSnapshotType.queryConfiguration,
+                ],
+            });
+
+            expect(api.post).toHaveBeenCalledTimes(1);
+            expect(api.post).toHaveBeenCalledWith(
+                `${ResourceSnapshots.baseUrl}/self?includeChildrenResources=true&excludedChildrenResourceTypes=LISTING_PAGE&excludedChildrenResourceTypes=QUERY_CONFIGURATION`,
+                exportConfigurationModel,
+            );
+        });
     });
 
     describe('generateUrl', () => {

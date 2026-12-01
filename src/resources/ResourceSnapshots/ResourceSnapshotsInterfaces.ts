@@ -161,6 +161,10 @@ export interface ResourceSnapshotsReportOperationModel {
      */
     resourcesInErrorNames: string[];
     /**
+     * The number of resources that raised a non-blocking warning during the operation (for example, resources dropped from the snapshot because they are unsupported). Warnings never affect the result code.
+     */
+    resourcesInWarning?: number;
+    /**
      * The number of pre-existing resources recreated by the operation. This happens when a resource cannot be updated. For example, it is not possible to rename a query pipeline, so in such a case the pipeline would be deleted and created again with the desired name. This operation counts as one recreation.
      */
     resourcesRecreated: number;
@@ -207,6 +211,40 @@ export interface ResourceSnapshotsReportOperationResult {
 
 export type ResourceSnapshotsReportOperationResults = Record<string, ResourceSnapshotsReportOperationResult[]>;
 
+export interface ResourceSnapshotWarning {
+    /**
+     * The code of the warning that was raised.
+     */
+    resultCode: string;
+    /**
+     * A human-friendly message about the warning, if any.
+     */
+    message: string | null;
+}
+
+export type ResourceSnapshotWarnings = Partial<Record<ResourceSnapshotType, Record<string, ResourceSnapshotWarning[]>>>;
+
+export interface SnapshotTruncationDetails {
+    /**
+     * The number of resources for which an error occurred during the operation.
+     */
+    failedCount: number;
+    /**
+     * The number of resource results kept in the report after the truncation.
+     */
+    retainedCount: number;
+    /**
+     * The number of resources for which the operation succeeded.
+     */
+    succeededCount: number;
+    /**
+     * The total number of resource results before the truncation.
+     */
+    totalCount: number;
+}
+
+export type ResourceSnapshotTruncationInfo = Partial<Record<ResourceSnapshotType, SnapshotTruncationDetails>>;
+
 export enum SnapshotsReportStages {
     COMPUTING_OPERATIONS = 'COMPUTING_OPERATIONS',
     CREATING_SNAPSHOT = 'CREATING_SNAPSHOT',
@@ -248,6 +286,10 @@ export interface ResourceSnapshotsReportModel {
      */
     resourceOperations: Record<string, ResourceSnapshotsReportOperationModel>;
     /**
+     * For each type of resource, the non-blocking warnings raised during the operation (for example, resources dropped because they are unsupported).
+     */
+    resourceWarnings?: ResourceSnapshotWarnings;
+    /**
      * The number of resources processed by the event.
      */
     resourcesProcessed: number;
@@ -267,6 +309,10 @@ export interface ResourceSnapshotsReportModel {
      * The status of the snapshot.
      */
     status: ResourceSnapshotsReportStatus;
+    /**
+     * For each truncated type of resource, metadata about the truncation applied to the report.
+     */
+    truncationInfo?: ResourceSnapshotTruncationInfo;
     /**
      * The type of snapshot event.
      */
@@ -376,6 +422,10 @@ export interface CreateFromOrganizationOptions {
     developerNotes?: string;
     targetOrganizationId?: string;
     includeChildrenResources?: boolean;
+    /**
+     * The children resource types to leave out of the snapshot. Only applies when `includeChildrenResources` is `true`.
+     */
+    excludedChildrenResourceTypes?: ResourceSnapshotType[];
 }
 
 export interface DryRunOptions {
