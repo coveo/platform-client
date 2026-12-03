@@ -200,31 +200,18 @@ export interface ResourceSnapshotsReportOperationModel {
 
 export interface ResourceSnapshotsReportOperationResult {
     /**
-     * The code of the error that occured.
+     * The code of the error or warning that occurred.
      */
     resultCode: string;
     /**
-     * A human-friendly message about the error.
+     * A human-friendly message about the error or warning.
      */
     message: string;
 }
 
 export type ResourceSnapshotsReportOperationResults = Record<string, ResourceSnapshotsReportOperationResult[]>;
 
-export interface ResourceSnapshotWarning {
-    /**
-     * The code of the warning that was raised.
-     */
-    resultCode: string;
-    /**
-     * A human-friendly message about the warning, if any.
-     */
-    message: string | null;
-}
-
-export type ResourceSnapshotWarnings = Partial<Record<ResourceSnapshotType, Record<string, ResourceSnapshotWarning[]>>>;
-
-export interface SnapshotTruncationDetails {
+export interface ResourceSnapshotsReportTruncationInfo {
     /**
      * The number of resources for which an error occurred during the operation.
      */
@@ -242,8 +229,6 @@ export interface SnapshotTruncationDetails {
      */
     totalCount: number;
 }
-
-export type ResourceSnapshotTruncationInfo = Partial<Record<ResourceSnapshotType, SnapshotTruncationDetails>>;
 
 export enum SnapshotsReportStages {
     COMPUTING_OPERATIONS = 'COMPUTING_OPERATIONS',
@@ -288,7 +273,7 @@ export interface ResourceSnapshotsReportModel {
     /**
      * For each type of resource, the non-blocking warnings raised during the operation (for example, resources dropped because they are unsupported).
      */
-    resourceWarnings?: ResourceSnapshotWarnings;
+    resourceWarnings?: Record<string, ResourceSnapshotsReportOperationResults>;
     /**
      * The number of resources processed by the event.
      */
@@ -312,7 +297,7 @@ export interface ResourceSnapshotsReportModel {
     /**
      * For each truncated type of resource, metadata about the truncation applied to the report.
      */
-    truncationInfo?: ResourceSnapshotTruncationInfo;
+    truncationInfo?: Record<string, ResourceSnapshotsReportTruncationInfo>;
     /**
      * The type of snapshot event.
      */
@@ -418,14 +403,19 @@ export interface ValidateAccessOptions {
     snapshotAccessType: SnapshotAccessType;
 }
 
+export type ResourceSnapshotExcludableChildrenResourceType =
+    | ResourceSnapshotType.listingPage
+    | ResourceSnapshotType.queryConfiguration;
+
 export interface CreateFromOrganizationOptions {
     developerNotes?: string;
     targetOrganizationId?: string;
     includeChildrenResources?: boolean;
     /**
      * The children resource types to leave out of the snapshot. Only applies when `includeChildrenResources` is `true`.
+     * `LISTING_PAGE` can only be excluded together with `QUERY_CONFIGURATION`, since query configurations reference listing pages.
      */
-    excludedChildrenResourceTypes?: ResourceSnapshotType[];
+    excludedChildrenResourceTypes?: ResourceSnapshotExcludableChildrenResourceType[];
 }
 
 export interface DryRunOptions {
