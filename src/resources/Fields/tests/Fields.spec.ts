@@ -1,5 +1,5 @@
 import API from '../../../APICore.js';
-import {SortingOrder} from '../../Enums.js';
+import {KeyValueStatus, SortingOrder} from '../../Enums.js';
 import Indexes from '../../Indexes/Indexes.js';
 import Field from '../Fields.js';
 import {FieldListingOptions, FieldModel, ListFieldsParams} from '../FieldsInterfaces.js';
@@ -126,6 +126,14 @@ describe('Field', () => {
 
         it('should make a POST call to the specific Field url with the facetsOnly parameter set as true', async () => {
             const params: FieldListingOptions = {order: SortingOrder.ASC};
+
+            await field.search(params);
+            expect(api.post).toHaveBeenCalledTimes(1);
+            expect(api.post).toHaveBeenCalledWith(`${Field.baseUrl}/search`, params);
+        });
+
+        it('should make a POST call to the specific Field url with the keyValue filter', async () => {
+            const params: FieldListingOptions = {filters: {keyValue: KeyValueStatus.TRUE_ONLY}};
 
             await field.search(params);
             expect(api.post).toHaveBeenCalledTimes(1);
