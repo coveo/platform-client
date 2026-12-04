@@ -137,7 +137,7 @@ export interface FieldListingFilters {
     facet?: FacetOrSortStatus;
     /**
      * The key value status of the fields to list.
-     * ALL returns every field, TRUE_ONLY returns only key value (dictionary) fields, and FALSE_ONLY returns only fields that are not key value fields.
+     * ALL returns every field, TRUE_ONLY returns only key value (dictionary) fields, and FALSE_ONLY returns only fields that are not key value (dictionary) fields.
      */
     keyValue?: KeyValueStatus;
     /**
