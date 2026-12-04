@@ -50,6 +50,10 @@ export interface FieldModel {
      */
     mergeWithLexicon?: boolean;
     /**
+     * Whether the field is multilingual.
+     */
+    multilingual?: boolean;
+    /**
      * Whether the field contains multiple values (see also the multiValueFacetTokenizers property).
      * Note: Applicable to field type STRING only.
      */
