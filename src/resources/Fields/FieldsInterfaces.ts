@@ -1,5 +1,5 @@
 import {Paginated} from '../BaseInterfaces.js';
-import {FacetOrSortStatus, FieldOrigin, FieldTypes, SortingOrder} from '../Enums.js';
+import {FacetOrSortStatus, FieldOrigin, FieldTypes, KeyValueStatus, SortingOrder} from '../Enums.js';
 
 export interface FieldModel {
     /**
@@ -131,6 +131,11 @@ export interface FieldListingFilters {
      * The facet status of the fields to list.
      */
     facet?: FacetOrSortStatus;
+    /**
+     * The key value status of the fields to list.
+     * ALL returns every field, TRUE_ONLY returns only key value (dictionary) fields, and FALSE_ONLY returns only fields that are not key value fields.
+     */
+    keyValue?: KeyValueStatus;
     /**
      * A substring that must appear in the name property of a field in order for this field to be included in the results.
      */
