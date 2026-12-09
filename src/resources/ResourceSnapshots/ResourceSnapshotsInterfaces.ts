@@ -453,6 +453,10 @@ export interface UpdateChildrenOptions {
 
 export interface SnapshotDiffFileModel extends ResourceSnapshotUrlModel {
     numberOfLines: number;
+    /**
+     * Whether the diff file was truncated because it exceeds the size limit. When `true`, the file doesn't contain the full diff.
+     */
+    truncated?: boolean;
 }
 
 export interface SnapshotDiffModel {
