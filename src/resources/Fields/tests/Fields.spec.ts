@@ -131,5 +131,13 @@ describe('Field', () => {
             expect(api.post).toHaveBeenCalledTimes(1);
             expect(api.post).toHaveBeenCalledWith(`${Field.baseUrl}/search`, params);
         });
+
+        it('should make a POST call to the specific Field url with the keyValue filter', async () => {
+            const params: FieldListingOptions = {filters: {keyValue: KeyValueStatus.TRUE_ONLY}};
+
+            await field.search(params);
+            expect(api.post).toHaveBeenCalledTimes(1);
+            expect(api.post).toHaveBeenCalledWith(`${Field.baseUrl}/search`, params);
+        });
     });
 });
