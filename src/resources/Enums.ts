@@ -62,12 +62,6 @@ export enum FacetOrSortStatus {
     FALSE_ONLY = 'FALSE_ONLY',
 }
 
-export enum KeyValueStatus {
-    ALL = 'ALL',
-    TRUE_ONLY = 'TRUE_ONLY',
-    FALSE_ONLY = 'FALSE_ONLY',
-}
-
 export enum SortingOrder {
     ASC = 'ASC',
     DESC = 'DESC',
