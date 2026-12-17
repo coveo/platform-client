@@ -56,6 +56,14 @@ export interface ActivityListingFilters {
     resultTypes?: string[];
     sections?: string[];
     states?: string[];
+    /**
+     * The tracking IDs of the activities.
+     */
+    trackingIds?: string[];
+    /**
+     * The lowercased names of the agents that acted on behalf of the user who triggered the activities.
+     */
+    agents?: string[];
 }
 
 export interface TriggeredByAttributes {
@@ -65,6 +73,10 @@ export interface TriggeredByAttributes {
     relatedActivity?: string;
     relatedActivityId?: string;
     relatedActivityResourceType?: string;
+    /**
+     * The lowercased name of the agent that acted on behalf of the user, e.g. `merchandising`. Absent when no agent was involved.
+     */
+    agent?: string;
 }
 
 export interface ActivityFacetModel {
@@ -74,6 +86,14 @@ export interface ActivityFacetModel {
     resourceTypes?: string[];
     sections?: string[];
     states?: string[];
+    /**
+     * The tracking IDs of the activities.
+     */
+    trackingIds?: string[];
+    /**
+     * The lowercased names of the agents that acted on behalf of the user who triggered the activities.
+     */
+    agents?: string[];
 }
 
 export interface ActivitiesResourceAndOperations {
