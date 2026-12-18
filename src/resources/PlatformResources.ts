@@ -43,6 +43,7 @@ import ResourceSnapshots from './ResourceSnapshots/ResourceSnapshots.js';
 import Saml from './Saml/Saml.js';
 import SchemaService from './SchemaService/SchemaService.js';
 import Search from './Search/Search.js';
+import SearchV3 from './Search/SearchV3.js';
 import SearchAnalysis from './SearchAnalysis/SearchAnalysis.js';
 import SearchInterfaces from './SearchInterfaces/SearchInterfaces.js';
 import SearchPages from './SearchPages/SearchPages.js';
@@ -94,6 +95,7 @@ const resourcesMap: Array<{key: string; resource: typeof Resource}> = [
     {key: 'saml', resource: Saml},
     {key: 'schemaService', resource: SchemaService},
     {key: 'search', resource: Search},
+    {key: 'searchV3', resource: SearchV3},
     {key: 'searchInterfaces', resource: SearchInterfaces},
     {key: 'searchPages', resource: SearchPages},
     {key: 'nextGenSearchPages', resource: NextGenSearchPages},
@@ -153,6 +155,7 @@ class PlatformResources {
     saml: Saml;
     schemaService: SchemaService;
     search: Search;
+    searchV3: SearchV3;
     searchInterfaces: SearchInterfaces;
     searchAnalysis: SearchAnalysis;
     searchPages: SearchPages;

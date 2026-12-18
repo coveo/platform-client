@@ -19,14 +19,23 @@ import {ListFieldValuesBodyQueryParams, PostSearchQuerySuggestBodyParams} from '
 export default class Search extends Resource {
     static baseUrl = `/rest/search/v2`;
 
+    /**
+     * The base URL used by the instance methods. It reads the `baseUrl` static of the actual class,
+     * so a subclass can target another version of the Search API by overriding `static baseUrl`.
+     * @returns The base URL of the Search API version targeted by this class.
+     */
+    protected get baseUrl(): string {
+        return (this.constructor as typeof Search).baseUrl;
+    }
+
     createToken(tokenParams: RestTokenParams) {
-        return this.api.post<TokenModel>(`${Search.baseUrl}/token?organizationId=${API.orgPlaceholder}`, tokenParams);
+        return this.api.post<TokenModel>(`${this.baseUrl}/token?organizationId=${API.orgPlaceholder}`, tokenParams);
     }
 
     listFields(params?: SearchListFieldsParams) {
         return this.api.get<SearchListFieldsResponse>(
             this.buildPath(
-                `${Search.baseUrl}/fields`,
+                `${this.baseUrl}/fields`,
                 {
                     ...params,
                     organizationId: params?.organizationId ?? this.api.organizationId,
@@ -38,7 +47,7 @@ export default class Search extends Resource {
 
     getFieldValues(fieldName: string, params?: ListFieldValuesBodyQueryParams) {
         return this.api.get<ListFieldValuesResponse>(
-            this.buildPath(`${Search.baseUrl}/values`, {
+            this.buildPath(`${this.baseUrl}/values`, {
                 field: encodeURI(`${fieldName}`),
                 ...params,
                 organizationId: params?.organizationId ?? this.api.organizationId,
@@ -53,7 +62,7 @@ export default class Search extends Resource {
         const {viewAllContent, ...bodyParameters} = restQueryParameters;
 
         return this.api.post<SearchResponse>(
-            this.buildPath(Search.baseUrl, {
+            this.buildPath(this.baseUrl, {
                 organizationId: this.api.organizationId,
                 viewAllContent: viewAllContent ? 1 : undefined,
             }),
@@ -70,7 +79,7 @@ export default class Search extends Resource {
         const {viewAllContent, ...bodyParameters} = restQueryParameters;
 
         return this.api.post<Blob>(
-            this.buildPath(Search.baseUrl, {
+            this.buildPath(this.baseUrl, {
                 organizationId: this.api.organizationId,
                 viewAllContent: viewAllContent ? 1 : undefined,
             }),
@@ -82,7 +91,7 @@ export default class Search extends Resource {
     querySuggestPost(restQuerySuggestParameters: PostSearchQuerySuggestBodyParams) {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         return this.api.post<any>(
-            this.buildPath(`${Search.baseUrl}/querySuggest`, {
+            this.buildPath(`${this.baseUrl}/querySuggest`, {
                 organizationId: this.api.organizationId,
             }),
             restQuerySuggestParameters,
@@ -91,29 +100,24 @@ export default class Search extends Resource {
 
     /**
      * Get an item's preview in HTML format
-     * @param root0
-     * @param root0.enableNavigation
-     * @param root0.findNext
-     * @param root0.findPrevious
-     * @param root0.organizationId
-     * @param root0.page
-     * @param root0.requestedOutputSize
-     * @param root0.uniqueId
-     * @param root0.viewAllContent
+     * @param params The item to preview and the preview options. The query parameters go in the query string, the rest in the body.
+     * @returns The HTML preview of the item.
      */
-    previewHTML({
-        enableNavigation,
-        findNext,
-        findPrevious,
-        organizationId,
-        page,
-        requestedOutputSize,
-        uniqueId,
-        viewAllContent,
-        ...body
-    }: ItemPreviewHtmlParameters) {
+    previewHTML(params: ItemPreviewHtmlParameters) {
+        const {
+            enableNavigation,
+            findNext,
+            findPrevious,
+            organizationId,
+            page,
+            requestedOutputSize,
+            uniqueId,
+            viewAllContent,
+            ...body
+        } = params;
+
         return this.api.post<string>(
-            this.buildPath(`${Search.baseUrl}/html`, {
+            this.buildPath(`${this.baseUrl}/html`, {
                 enableNavigation,
                 findNext,
                 findPrevious,
@@ -130,12 +134,13 @@ export default class Search extends Resource {
 
     /**
      * Get item in JSON format
-     * @param params
+     * @param params The item to get and the search parameters to use.
+     * @returns The item.
      */
     getDocument(params: SingleItemParameters) {
         return this.api.get<RestQueryResult>(
             this.buildPath(
-                `${Search.baseUrl}/document`,
+                `${this.baseUrl}/document`,
                 {
                     ...params,
                     organizationId: params.organizationId ?? this.api.organizationId,
@@ -147,13 +152,14 @@ export default class Search extends Resource {
 
     /**
      * Executes a facet search request.
-     * @param params
+     * @param params The facet search request.
+     * @returns The facet values matching the request.
      */
     searchFacet(params: RestFacetSearchParameters) {
         const {viewAllContent, organizationId, ...bodyParameters} = params;
 
         return this.api.post<RestFacetSearchResponse>(
-            this.buildPath(`${Search.baseUrl}/facet`, {
+            this.buildPath(`${this.baseUrl}/facet`, {
                 organizationId: organizationId ?? this.api.organizationId,
                 viewAllContent,
             }),
