@@ -1048,6 +1048,7 @@ export enum IndexingPipelineLogOperations {
     deleteAndChildren = 'DELETE_AND_CHILDREN',
     deleteOlderThan = 'DELETE_OLDER_THAN',
     update = 'UPDATE',
+    undefined = 'UNDEFINED',
 }
 
 export enum IndexingPipelineLogResults {
@@ -1070,6 +1071,16 @@ export enum IndexingPipelineLogTasks {
     streaming = 'STREAMING',
     streamingBatch = 'STREAMING_BATCH',
     preindexing = 'PREINDEXING',
+    converting = 'CONVERTING',
+    detection = 'DETECTION',
+    validation = 'VALIDATION',
+    imageProcessing = 'IMAGE_PROCESSING',
+}
+
+export enum DocumentLogsDocumentIdMatching {
+    exact = 'EXACT',
+    partial = 'PARTIAL',
+    wildcard = 'WILDCARD',
 }
 
 export enum ExportStatus {
