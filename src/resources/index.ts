@@ -4,6 +4,7 @@ export * from './Activities/index.js';
 export * from './AnalyticsAdmin/index.js';
 export * from './ApiKeys/index.js';
 export * from './ApiKeyTemplate/index.js';
+export * from './AuditLog/index.js';
 export * from './AWS/index.js';
 export * from './BaseInterfaces.js';
 export * from './CaseAssistConfigs/index.js';
