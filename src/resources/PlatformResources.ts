@@ -3,6 +3,7 @@ import Activity from './Activities/Activities.js';
 import Properties from './AnalyticsAdmin/Properties/Properties.js';
 import ApiKey from './ApiKeys/ApiKeys.js';
 import ApiKeyTemplate from './ApiKeyTemplate/ApiKeyTemplate.js';
+import AuditLog from './AuditLog/AuditLog.js';
 import AWS from './AWS/AWS.js';
 import CaseAssistConfig from './CaseAssistConfigs/CaseAssistConfig.js';
 import Catalog from './Catalogs/Catalog.js';
@@ -58,6 +59,7 @@ const resourcesMap: Array<{key: string; resource: typeof Resource}> = [
     {key: 'activity', resource: Activity},
     {key: 'apiKey', resource: ApiKey},
     {key: 'apiKeyTemplate', resource: ApiKeyTemplate},
+    {key: 'auditLog', resource: AuditLog},
     {key: 'aws', resource: AWS},
     {key: 'caseAssistConfig', resource: CaseAssistConfig},
     {key: 'catalog', resource: Catalog},
@@ -119,6 +121,7 @@ class PlatformResources {
     activity: Activity;
     apiKey: ApiKey;
     apiKeyTemplate: ApiKeyTemplate;
+    auditLog: AuditLog;
     aws: AWS;
     caseAssistConfig: CaseAssistConfig;
     catalog: Catalog;
